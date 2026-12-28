@@ -254,7 +254,7 @@ def plasma(ID, name, about, shell):
     s = Svg()
     for loc in ("", "south-", "north-", "east-", "west-"):
         edge = "left" if loc in ("east-", "west-") else "bottom"
-        s.frame(loc + "normal", None, margins=m(4))
+        s.frame(loc + "normal", None, margins=m(8))  # leaves 24 px for the app icon in a 40 px panel
         s.frame(loc + "minimized", None)
         s.frame(loc + "hover", "Text", 0.12)
         s.frame(loc + "focus", "Text", 0.18, {edge: (3, "Highlight", 1)})
@@ -465,15 +465,17 @@ def wallpaper():
             (0, 0, 1, 2, G[90]), (1, 0, 1, 1, "#1f1f1f")]
     light = [(15, 3, 1, 6, BLUE[60]), (14, 5, 1, 4, "#4589ff"), (13, 6, 1, 3, BLUE[40]), (12, 7, 1, 2, BLUE[30]), (11, 8, 1, 1, BLUE[20]),
              (0, 0, 1, 2, G[20]), (1, 0, 1, 1, "#ebebeb")]
-    B = "wallpapers/InfidelCarbon"
-    for d, a in (("images", draw(G[10], "#e8e8e8", light)), ("images_dark", draw(BLACK, "#1f1f1f", dark))):
+    paper = light[:5] + [(0, 0, 1, 2, HAIR), (1, 0, 1, 1, CASE)]
+    A, P = "wallpapers/InfidelCarbon", "wallpapers/InfidelCarbonPaper"
+    for B, d, a in ((A, "images", draw(G[10], "#e8e8e8", light)), (A, "images_dark", draw(BLACK, "#1f1f1f", dark)), (P, "images", draw(PAPER, "#eeeeec", paper))):
         write(f"{B}/contents/{d}/src.svg", a)
         src = OUT / B / "contents" / d / "src.svg"
         subprocess.run(["magick", "-background", "none", str(src), "-resize", "3840x2160!", "-strip", "-define", "png:compression-level=9", str(src.with_name("3840x2160.png"))], check=True)
         src.unlink()
-    shutil.copy(OUT / B / "contents/images/3840x2160.png", OUT / B / "contents/screenshot.png")
-    write(f"{B}/metadata.json", json.dumps({"KPackageStructure": "Wallpaper/Images", "KPlugin": {
-        "Id": "InfidelCarbon", "Name": "Infidel Carbon", "License": "CC0-1.0", "Authors": [{"Name": "Yosafat Marselino"}]}}, indent=4) + "\n")
+    for B, name in ((A, "Infidel Carbon"), (P, "Infidel Carbon Paper")):
+        shutil.copy(OUT / B / "contents/images/3840x2160.png", OUT / B / "contents/screenshot.png")
+        write(f"{B}/metadata.json", json.dumps({"KPackageStructure": "Wallpaper/Images", "KPlugin": {
+        "Id": B.split("/")[1], "Name": name, "License": "CC0-1.0", "Authors": [{"Name": "Yosafat Marselino"}]}}, indent=4) + "\n")
 
 
 # ---------------------------------------------------------------- global themes and splash
