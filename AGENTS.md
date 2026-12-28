@@ -8,7 +8,7 @@ Python 3 standard library, ImageMagick, Bash.
 
 ## Commands
 - Build and check: `python3 build.py`
-- Preview: `./preview.sh white|gray100 <folder> [desktop|lock|controls|login|menus]`
+- Preview: `./preview.sh white|paper|gray100 <folder> [desktop|lock|controls|login|menus]`
 - Install: `./install.sh`
 
 ## Rules

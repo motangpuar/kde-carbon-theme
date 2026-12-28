@@ -23,6 +23,10 @@ def write(path, text):
     p.write_text(text)
 
 
+# Paper: warm grey whites, for a page that never reaches pure white
+PAPER, CASE, CASE2, HAIR, EDGE = "#fafaf9", "#ebebe9", "#e3e3e0", "#dcdcd9", "#c9c9c5"
+
+
 # ---------------------------------------------------------------- colour schemes
 LIGHT_FG = dict(Normal=BLACK, Inactive=G[70], Active=BLUE[70], Link=BLUE[70], Visited="#6929c4",
                 Negative="#a2191f", Neutral="#684e00", Positive="#0e6027")
@@ -36,6 +40,10 @@ SCHEMES = {
         "Window": (G[10], "#e8e8e8"), "View": (W, G[10]), "Button": (G[20], G[30]),
         "Header": (W, G[10]), "Header][Inactive": (G[10], "#e8e8e8")},
         dict(activeBackground=W, activeForeground=BLACK, inactiveBackground=G[20], inactiveForeground=G[70])),
+    "InfidelCarbonPaper": ("Infidel Carbon Paper", LIGHT_FG, {
+        "Window": (CASE, CASE2), "View": (PAPER, "#f3f3f1"), "Button": (HAIR, EDGE),
+        "Header": (CASE, CASE2), "Header][Inactive": (CASE2, HAIR), "Complementary": (PAPER, CASE), "Tooltip": (HAIR, CASE)},
+        dict(activeBackground=CASE, activeForeground=BLACK, inactiveBackground=HAIR, inactiveForeground=G[70])),
     "InfidelCarbonGray100": ("Infidel Carbon Gray 100", DARK_FG, {
         "Window": (G[90], G[80]), "View": (BLACK, G[90]), "Button": (G[80], "#333333"),
         "Header": (G[90], G[80]), "Header][Inactive": (BLACK, G[90])},
@@ -45,6 +53,10 @@ SCHEMES = {
 SHELL_LIGHT = ("Infidel Carbon Light Shell", LIGHT_FG, {
     "Window": (W, G[10]), "View": (G[10], "#e8e8e8"), "Button": (G[20], G[30]),
     "Header": (W, G[10]), "Header][Inactive": (W, G[10])}, SCHEMES["InfidelCarbonWhite"][3])
+SHELL_PAPER = ("Infidel Carbon Paper Shell", LIGHT_FG, {
+    "Window": (PAPER, "#f3f3f1"), "View": (CASE, CASE2), "Button": (HAIR, EDGE),
+    "Header": (PAPER, CASE), "Header][Inactive": (PAPER, CASE),
+    "Complementary": (PAPER, CASE), "Tooltip": (HAIR, CASE)}, SCHEMES["InfidelCarbonPaper"][3])
 SHELL = ("Infidel Carbon Shell", DARK_FG, {
     "Window": (BLACK, G[90]), "View": (G[90], G[80]), "Button": (G[80], "#333333"),
     "Header": (BLACK, G[90]), "Header][Inactive": (BLACK, G[90])}, SCHEMES["InfidelCarbonGray100"][3])
@@ -58,8 +70,8 @@ def scheme(name, title, fg, sets, wm):
            "IntensityEffect=0", ""]
     sets = dict(sets)
     light = fg is LIGHT_FG
-    sets["Complementary"] = (W, G[10]) if light else (BLACK, G[90])
-    sets["Tooltip"] = (G[20], G[10]) if light else (G[80], "#333333")
+    sets.setdefault("Complementary", (W, G[10]) if light else (BLACK, G[90]))
+    sets.setdefault("Tooltip", (G[20], G[10]) if light else (G[80], "#333333"))
     sets["Selection"] = (BLUE[60], BLUE[70])
     for s, (bg, alt) in sorted(sets.items()):
         f = SEL_FG if s == "Selection" else fg
@@ -185,7 +197,7 @@ def m(v, h=None):
 
 def plasma(ID, name, about, shell):
     T = f"plasma/desktoptheme/{ID}"
-    light = shell is SHELL_LIGHT
+    light = shell[1] is LIGHT_FG
     write(f"{T}/metadata.json", json.dumps({"KPlugin": {
         "Id": ID, "Name": name, "Version": VERSION, "License": "GPL-3.0-or-later",
         "Description": f"Plasma shell after IBM Carbon: {about}, square, one blue. Not an IBM product.",
@@ -201,7 +213,7 @@ def plasma(ID, name, about, shell):
     save(s, "dialogs/background", "solid/", "opaque/", "translucent/")
     s = Svg(); s.frame("", "ButtonBackground", 1, b=4, margins=m(8)); s.shadow(size=8, op=0.24)
     save(s, "widgets/tooltip", "solid/", "opaque/", "translucent/")
-    s = Svg(); s.frame("", "Background", 1, box(1, *SUBTLE), b=4, margins=m(4)); s.shadow(size=8)
+    s = Svg(); s.frame("", "ViewBackground" if shell is SHELL_PAPER else "Background", 1, box(1, *SUBTLE), b=4, margins=m(4)); s.shadow(size=8)
     for side, v in m(4).items():
         s.hint(f"thick-hint-{side}-margin", v, v)
     save(s, "widgets/panel-background", "solid/", "opaque/", "translucent/")
@@ -500,7 +512,7 @@ Rectangle {
 """
 
 
-def globaltheme(pkg, title, scheme_id, shell_id, deco, icons):
+def globaltheme(pkg, title, scheme_id, shell_id, deco, icons, page=None):
     L = f"plasma/look-and-feel/{pkg}"
     write(f"{L}/metadata.json", json.dumps({"KPackageStructure": "Plasma/LookAndFeel", "KPlugin": {
         "Id": pkg, "Name": title, "Version": VERSION, "License": "GPL-3.0-or-later",
@@ -529,8 +541,8 @@ theme=__aurorae__svg__{deco}
 Theme={pkg}
 """)
     sp = SPLASH
-    if "light" in shell_id:
-        sp = sp.replace("Gray 100 page", "White page").replace("#161616", "@").replace("#f4f4f4", BLACK).replace("@", W).replace("#393939", G[20])
+    if page:
+        sp = sp.replace("Gray 100 page", "White page").replace("#161616", "@").replace("#f4f4f4", BLACK).replace("@", page).replace("#393939", G[20])
     write(f"{L}/contents/splash/Splash.qml", sp)
 
 
@@ -541,10 +553,13 @@ def main():
         write(f"color-schemes/{name}.colors", scheme(name, *args))
     plasma(ID, "Infidel Carbon Gray 100", "Gray 100", SHELL)
     plasma(ID + "-light", "Infidel Carbon White", "White", SHELL_LIGHT)
+    plasma(ID + "-paper", "Infidel Carbon Paper", "Paper", SHELL_PAPER)
+    aurorae("infidel-carbon-paper", "Infidel Carbon Paper", CASE, BLACK, G[50], HAIR, G[70], G[40], (HAIR, EDGE))
     aurorae("infidel-carbon-white", "Infidel Carbon White", W, BLACK, G[50], G[20], G[70], G[40], (G[20], G[30]))
     aurorae("infidel-carbon-dark", "Infidel Carbon Gray 100", G[80], W, G[60], G[90], G[30], G[80], (G[70], G[80]))
     wallpaper()
-    globaltheme("infidel-carbon-white", "Infidel Carbon White", "InfidelCarbonWhite", ID + "-light", "infidel-carbon-white", "InfidelCarbon")
+    globaltheme("infidel-carbon-white", "Infidel Carbon White", "InfidelCarbonWhite", ID + "-light", "infidel-carbon-white", "InfidelCarbon", W)
+    globaltheme("infidel-carbon-paper", "Infidel Carbon Paper", "InfidelCarbonPaper", ID + "-paper", "infidel-carbon-paper", "InfidelCarbon", PAPER)
     globaltheme("infidel-carbon-gray100", "Infidel Carbon Gray 100", "InfidelCarbonGray100", ID, "infidel-carbon-dark", "InfidelCarbonDark")
 
 
