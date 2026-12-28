@@ -1,0 +1,12 @@
+#!/usr/bin/bash
+# Start Plasma's logout screen with the theme's background in place of its fixed black.
+# Copies the screen from the installed Plasma each time, so updates carry over. On any failure Plasma's own screen starts.
+SRC=/usr/share/plasma/shells/org.kde.plasma.desktop
+NEW=${XDG_RUNTIME_DIR:-/nonexistent}/infidel-carbon-logout
+P=$NEW/plasma/shells/org.kde.plasma.desktop
+if mkdir -p "$P/contents/logout" && cp "$SRC/metadata.json" "$P/" && cp "$SRC"/contents/logout/* "$P/contents/logout/" &&
+    sed -i -e 's/color: "black"/color: Kirigami.Theme.backgroundColor/' -e 's/opacity: 0\.85$/opacity: 0.94/' "$P/contents/logout/Logout.qml"; then
+    # Only this program gets the extra folder; the desktop and panel do not.
+    export XDG_DATA_DIRS=$NEW:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}
+fi 2>/dev/null
+exec /usr/libexec/ksmserver-logout-greeter "$@"

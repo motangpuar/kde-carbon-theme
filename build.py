@@ -480,35 +480,70 @@ def wallpaper():
 
 # ---------------------------------------------------------------- global themes and splash
 SPLASH = """import QtQuick
+import org.kde.kirigami as Kirigami
 
-// Gray 100 page with Carbon's thin progress bar. KSplash raises "stage" from 0 to 6.
+// Gray 100 page: a greeting, and a line that keeps moving until the desktop is ready.
+// It does not follow "stage": KSplash raises that early, then waits for seconds.
 Rectangle {
     id: root
     property int stage
     readonly property int unit: Math.round(Math.min(width, height) / 9)
+    readonly property bool motion: Kirigami.Units.longDuration > 1
+    readonly property int hour: new Date().getHours()
     color: "#161616"
 
-    Column {
-        x: root.unit
-        anchors.verticalCenter: parent.verticalCenter
-        spacing: Math.round(root.unit / 5)
-        Text {
-            text: "Starting Plasma"
-            color: "#f4f4f4"
-            font.family: "IBM Plex Sans"
-            font.pixelSize: Math.round(root.unit * 0.35)
-        }
+    Text {
+        id: greeting
+        anchors.horizontalCenter: parent.horizontalCenter
+        y: Math.round(root.height / 2 - height - root.unit * 0.2)
+        text: root.hour < 5 ? "Good night" : root.hour < 12 ? "Good morning" : root.hour < 18 ? "Good afternoon" : "Good evening"
+        color: "#f4f4f4"
+        font.family: "IBM Plex Sans"
+        font.pixelSize: Math.round(root.unit * 0.5)
+        transform: Translate { id: rise }
+    }
+
+    Rectangle {
+        id: track
+        anchors.horizontalCenter: parent.horizontalCenter
+        y: Math.round(root.height / 2 + root.unit * 0.2)
+        width: greeting.width * open
+        height: 2
+        property real open: 1
+        color: "#393939"
+        clip: true
+
+        // The two ends move on their own curves, so the line stretches and closes as it crosses.
         Rectangle {
-            width: root.unit * 4
-            height: 4
-            color: "#393939"
-            Rectangle {
-                width: parent.width * Math.min(root.stage, 6) / 6
-                height: parent.height
-                color: "#0f62fe"
-                Behavior on width { NumberAnimation { duration: 240; easing.type: Easing.OutCubic } }
+            id: line
+            property real head: root.motion ? 0 : 1
+            property real tail: 0
+            x: track.width * tail
+            width: track.width * (head - tail)
+            height: parent.height
+            color: "#0f62fe"
+            SequentialAnimation {
+                running: root.motion
+                loops: Animation.Infinite
+                ParallelAnimation {
+                    NumberAnimation { target: line; property: "head"; from: 0; to: 1; duration: 1100; easing.type: Easing.InOutCubic }
+                    SequentialAnimation {
+                        PropertyAction { target: line; property: "tail"; value: 0 }
+                        PauseAnimation { duration: 400 }
+                        NumberAnimation { target: line; property: "tail"; from: 0; to: 1; duration: 1100; easing.type: Easing.InOutCubic }
+                    }
+                }
+                PauseAnimation { duration: 100 }
             }
         }
+    }
+
+    // Entrance: the line opens from its centre while the greeting rises into place.
+    ParallelAnimation {
+        running: root.motion
+        NumberAnimation { target: track; property: "open"; from: 0; to: 1; duration: 700; easing.type: Easing.OutQuint }
+        NumberAnimation { target: greeting; property: "opacity"; from: 0; to: 1; duration: 600; easing.type: Easing.OutCubic }
+        NumberAnimation { target: rise; property: "y"; from: root.unit * 0.25; to: 0; duration: 700; easing.type: Easing.OutQuint }
     }
 }
 """
@@ -548,6 +583,24 @@ Theme={pkg}
     write(f"{L}/contents/splash/Splash.qml", sp)
 
 
+
+def splashes():
+    """Splash-only packages from splash/*.qml, on the Paper page. Choose one in System Settings, Splash Screen."""
+    src = pathlib.Path(__file__).resolve().parent / "splash"
+    names = ["Dots", "Clock", "Horizon", "Ink", "Daily"]
+    line = (OUT / "plasma/look-and-feel/infidel-carbon-paper/contents/splash/Splash.qml").read_text()
+    for n in names:
+        L = f"plasma/look-and-feel/infidel-splash-{n.lower()}"
+        write(f"{L}/metadata.json", json.dumps({"KPackageStructure": "Plasma/LookAndFeel", "KPlugin": {
+            "Id": f"infidel-splash-{n.lower()}", "Name": f"Infidel Splash {n}", "Version": VERSION, "License": "GPL-3.0-or-later",
+            "Authors": [{"Name": "Yosafat Marselino"}]}, "X-Plasma-APIVersion": "2"}, indent=4) + "\n")
+        write(f"{L}/contents/splash/Splash.qml", (src / f"{n}.qml").read_text())
+        if n == "Daily":
+            write(f"{L}/contents/splash/Line.qml", line)
+            for m in names[:-1]:
+                write(f"{L}/contents/splash/{m}.qml", (src / f"{m}.qml").read_text())
+
+
 def main():
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -563,6 +616,7 @@ def main():
     globaltheme("infidel-carbon-white", "Infidel Carbon White", "InfidelCarbonWhite", ID + "-light", "infidel-carbon-white", "InfidelCarbon", W)
     globaltheme("infidel-carbon-paper", "Infidel Carbon Paper", "InfidelCarbonPaper", ID + "-paper", "infidel-carbon-paper", "InfidelCarbon", PAPER)
     globaltheme("infidel-carbon-gray100", "Infidel Carbon Gray 100", "InfidelCarbonGray100", ID, "infidel-carbon-dark", "InfidelCarbonDark")
+    splashes()
 
 
 # ---------------------------------------------------------------- checks
