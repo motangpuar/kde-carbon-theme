@@ -1,5 +1,5 @@
 #!/usr/bin/bash
-# Render the theme in a private off-screen session: preview.sh <white|gray100> <outdir> [desktop|lock|controls|login|menus]
+# Render the theme in a private off-screen session: preview.sh <white|paper|gray100> <outdir> [desktop|lock|controls|login|menus]
 # Own runtime dir, config and D-Bus, so the running desktop is not touched.
 set -u
 V=$1; O=$(realpath -m "$2"); WHAT=${3:-desktop}; ROOT=$(dirname "$(realpath "$0")"); mkdir -p "$O"
@@ -12,7 +12,7 @@ for d in "$HOME"/.local/share/icons/*; do [ -e "$T/data/icons/${d##*/}" ] || ln 
 export XDG_RUNTIME_DIR=$T/run XDG_CONFIG_HOME=$T/config XDG_DATA_HOME=$T/data XDG_CACHE_HOME=$T/cache XDG_STATE_HOME=$T/state
 export KWIN_SCREENSHOT_NO_PERMISSION_CHECKS=1 LIBGL_ALWAYS_SOFTWARE=1 QT_QPA_PLATFORMTHEME=kde XDG_CURRENT_DESKTOP=KDE KDE_FULL_SESSION=true KDE_SESSION_VERSION=6 V O WHAT T ROOT
 unset WAYLAND_DISPLAY DISPLAY DBUS_SESSION_BUS_ADDRESS WAYLAND_SOCKET SYSTEMD_EXEC_PID INVOCATION_ID
-case $V in white) S=InfidelCarbonWhite D=infidel-carbon-white N=infidel-carbon-light M=images I=InfidelCarbon;; *) S=InfidelCarbonGray100 D=infidel-carbon-dark N=infidel-carbon M=images_dark I=InfidelCarbonDark;; esac
+case $V in white) S=InfidelCarbonWhite D=infidel-carbon-white N=infidel-carbon-light M=images I=InfidelCarbon;; paper) S=InfidelCarbonPaper D=infidel-carbon-paper N=infidel-carbon-paper M=images I=InfidelCarbon;; *) S=InfidelCarbonGray100 D=infidel-carbon-dark N=infidel-carbon M=images_dark I=InfidelCarbonDark;; esac
 cat "$T/data/color-schemes/$S.colors" > "$T/config/kdeglobals"
 k() { kwriteconfig6 --file "$@"; }
 k kdeglobals --group Icons --key Theme $I; k kdeglobals --group KDE --key widgetStyle Breeze

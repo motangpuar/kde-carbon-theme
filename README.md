@@ -1,17 +1,17 @@
 # KDE Carbon Theme
 
-A KDE Plasma 6 theme after the IBM Carbon design system, light and dark. IBM did not make or endorse it.
+A KDE Plasma 6 theme after the IBM Carbon design system, in white, paper (warm grey white) and dark. IBM did not make or endorse it.
 
-| Light | Dark |
-|---|---|
-| ![Light desktop](docs/light.png) | ![Dark desktop](docs/dark.png) |
+| White | Paper | Dark |
+|---|---|---|
+| ![White desktop](docs/light.png) | ![Paper desktop](docs/paper.png) | ![Dark desktop](docs/dark.png) |
 
 | Part | Names |
 |---|---|
-| Global themes, with splash | `infidel-carbon-white`, `infidel-carbon-gray100` |
-| Plasma themes | `infidel-carbon-light`, `infidel-carbon` |
-| Colours | `InfidelCarbonWhite`, `InfidelCarbonGray100` |
-| Window frames | `infidel-carbon-white`, `infidel-carbon-dark` |
+| Global themes, with splash | `infidel-carbon-white`, `infidel-carbon-paper`, `infidel-carbon-gray100` |
+| Plasma themes | `infidel-carbon-light`, `infidel-carbon-paper`, `infidel-carbon` |
+| Colours | `InfidelCarbonWhite`, `InfidelCarbonPaper`, `InfidelCarbonGray100` |
+| Window frames | `infidel-carbon-white`, `infidel-carbon-paper`, `infidel-carbon-dark` |
 | Wallpaper | `InfidelCarbon`, light and dark |
 | Icons | separate: [kde-carbon-icons](../kde-carbon-icons) |
 
@@ -32,14 +32,14 @@ plasma-apply-lookandfeel -a infidel-carbon-white
 For Plasma Login Manager. It backs up the old settings first. The folder must hold `IBMPlexSans/`.
 
 ```bash
-pkexec bash $PWD/login-install.sh install ~/.local/share/fonts light   # or dark
+pkexec bash $PWD/login-install.sh install ~/.local/share/fonts light   # or paper, dark
 pkexec bash $PWD/login-install.sh undo
 ```
 
 ## Work on it
 
 - Edit `build.py`, not `out/`. Each build checks text contrast (4.5:1 or more) and the files.
-- See it first: `./preview.sh white|gray100 <folder> [desktop|lock|controls|login|menus]` renders in a private off-screen session.
+- See it first: `./preview.sh white|paper|gray100 <folder> [desktop|lock|controls|login|menus]` renders in a private off-screen session.
 
 ## Licence
 

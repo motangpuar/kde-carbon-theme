@@ -1,10 +1,10 @@
 #!/usr/bin/bash
 # Put the Carbon theme on the Plasma login screen. Run with pkexec or sudo.
-#   login-install.sh install <fonts folder> [light|dark]   (backup in /var/lib/infidel-carbon-backup)
+#   login-install.sh install <fonts folder> [light|paper|dark]   (backup in /var/lib/infidel-carbon-backup)
 #   login-install.sh undo     restore the earlier login screen and remove the files
 set -euo pipefail
 ROOT=$(dirname "$(realpath "$0")"); D=/usr/local/share; H=/var/lib/plasmalogin; B=/var/lib/infidel-carbon-backup
-MINE=(color-schemes/InfidelCarbonWhite.colors color-schemes/InfidelCarbonGray100.colors plasma/desktoptheme/infidel-carbon plasma/desktoptheme/infidel-carbon-light wallpapers/InfidelCarbon fonts/infidel-carbon icons/InfidelCarbon icons/InfidelCarbonDark)
+MINE=(color-schemes/InfidelCarbonWhite.colors color-schemes/InfidelCarbonGray100.colors color-schemes/InfidelCarbonPaper.colors plasma/desktoptheme/infidel-carbon-paper plasma/desktoptheme/infidel-carbon plasma/desktoptheme/infidel-carbon-light wallpapers/InfidelCarbon fonts/infidel-carbon icons/InfidelCarbon icons/InfidelCarbonDark)
 if [ "${1:-}" = undo ]; then
     cp -a "$B/plasmalogin.conf" /etc/plasmalogin.conf
     cp -a "$B/kdeglobals" $H/.config/kdeglobals
@@ -17,7 +17,7 @@ if [ ! -e $B ]; then
     [ ! -e $H/.config/plasmarc ] || cp -a $H/.config/plasmarc $B/
 fi
 umask 022
-case "${3:-light}" in light) ICONS=InfidelCarbon SCHEME=InfidelCarbonWhite THEME=infidel-carbon-light IMG=images;; *) ICONS=InfidelCarbonDark SCHEME=InfidelCarbonGray100 THEME=infidel-carbon IMG=images_dark;; esac
+case "${3:-light}" in light) ICONS=InfidelCarbon SCHEME=InfidelCarbonWhite THEME=infidel-carbon-light IMG=images;; paper) ICONS=InfidelCarbon SCHEME=InfidelCarbonPaper THEME=infidel-carbon-paper IMG=images;; *) ICONS=InfidelCarbonDark SCHEME=InfidelCarbonGray100 THEME=infidel-carbon IMG=images_dark;; esac
 install -d $D/icons $D/color-schemes $D/plasma/desktoptheme $D/wallpapers $D/fonts/infidel-carbon
 cp -r --no-preserve=mode,ownership "$ROOT"/out/color-schemes/*.colors $D/color-schemes/
 cp -r --no-preserve=mode,ownership "$ROOT"/out/plasma/desktoptheme/* $D/plasma/desktoptheme/
