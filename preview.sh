@@ -10,9 +10,10 @@ cp -r "$ROOT/out/." "$T/data/"; ln -s "$HOME/.local/share/fonts" "$T/data/fonts"
 ICONS=${ICONS:-$ROOT/../kde-carbon-icons}; [ ! -d "$ICONS/out/icons" ] || cp -r "$ICONS/out/icons/." "$T/data/icons/"
 for d in "$HOME"/.local/share/icons/*; do [ -e "$T/data/icons/${d##*/}" ] || ln -s "$d" "$T/data/icons/"; done
 export XDG_RUNTIME_DIR=$T/run XDG_CONFIG_HOME=$T/config XDG_DATA_HOME=$T/data XDG_CACHE_HOME=$T/cache XDG_STATE_HOME=$T/state
-export KWIN_SCREENSHOT_NO_PERMISSION_CHECKS=1 LIBGL_ALWAYS_SOFTWARE=1 QT_QPA_PLATFORMTHEME=kde XDG_CURRENT_DESKTOP=KDE KDE_FULL_SESSION=true KDE_SESSION_VERSION=6 V O WHAT T ROOT
+export KWIN_SCREENSHOT_NO_PERMISSION_CHECKS=1 LIBGL_ALWAYS_SOFTWARE=1 QT_QPA_PLATFORMTHEME=kde XDG_CURRENT_DESKTOP=KDE KDE_FULL_SESSION=true KDE_SESSION_VERSION=6 V O WHAT T ROOT WP
 unset WAYLAND_DISPLAY DISPLAY DBUS_SESSION_BUS_ADDRESS WAYLAND_SOCKET SYSTEMD_EXEC_PID INVOCATION_ID
-case $V in white) S=InfidelCarbonWhite D=infidel-carbon-white N=infidel-carbon-light M=images I=InfidelCarbon;; paper) S=InfidelCarbonPaper D=infidel-carbon-paper N=infidel-carbon-paper M=images I=InfidelCarbon;; *) S=InfidelCarbonGray100 D=infidel-carbon-dark N=infidel-carbon M=images_dark I=InfidelCarbonDark;; esac
+WP=InfidelCarbon
+case $V in white) S=InfidelCarbonWhite D=infidel-carbon-white N=infidel-carbon-light M=images I=InfidelCarbon;; paper) S=InfidelCarbonPaper D=infidel-carbon-paper N=infidel-carbon-paper M=images WP=InfidelCarbonPaper I=InfidelCarbon;; *) S=InfidelCarbonGray100 D=infidel-carbon-dark N=infidel-carbon M=images_dark I=InfidelCarbonDark;; esac
 cat "$T/data/color-schemes/$S.colors" > "$T/config/kdeglobals"
 k() { kwriteconfig6 --file "$@"; }
 k kdeglobals --group Icons --key Theme $I; k kdeglobals --group KDE --key widgetStyle Breeze
@@ -24,7 +25,7 @@ k kwinrc --group org.kde.kdecoration2 --key theme __aurorae__svg__$D
 k kwinrc --group org.kde.kdecoration2 --key BorderSizeAuto false
 k kwinrc --group org.kde.kdecoration2 --key BorderSize ${BORDER:-Tiny}
 k kscreenlockerrc --group Greeter --key WallpaperPlugin org.kde.image
-k kscreenlockerrc --group Greeter --group Wallpaper --group org.kde.image --group General --key Image "file://$T/data/wallpapers/InfidelCarbon/contents/$M/3840x2160.png"
+k kscreenlockerrc --group Greeter --group Wallpaper --group org.kde.image --group General --key Image "file://$T/data/wallpapers/$WP/contents/$M/3840x2160.png"
 cat > "$T/inner.sh" <<'I'
 shot() { sleep "$1"; [ -S "$XDG_RUNTIME_DIR/$WAYLAND_DISPLAY" ] && kill -0 $PPID 2>/dev/null || exit; timeout 20 spectacle -b -n -f -o "$O/$V-$2.png" 2>/dev/null; }
 if [ "$WHAT" = lock ]; then
@@ -55,7 +56,7 @@ elif [ "$WHAT" = controls ]; then
 else
   timeout 55 plasmashell --no-respawn >"$O/shell.log" 2>&1 &
   sleep 9
-  plasma-apply-wallpaperimage "$T/data/wallpapers/InfidelCarbon" >/dev/null 2>&1
+  plasma-apply-wallpaperimage "$T/data/wallpapers/$WP" >/dev/null 2>&1
   timeout 45 systemsettings kcm_keyboard >/dev/null 2>&1 &
   sleep 4
   timeout 40 dolphin --new-window /usr/share >/dev/null 2>&1 &

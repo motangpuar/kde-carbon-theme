@@ -12,7 +12,7 @@ A KDE Plasma 6 theme after the IBM Carbon design system, in white, paper (warm g
 | Plasma themes | `infidel-carbon-light`, `infidel-carbon-paper`, `infidel-carbon` |
 | Colours | `InfidelCarbonWhite`, `InfidelCarbonPaper`, `InfidelCarbonGray100` |
 | Window frames | `infidel-carbon-white`, `infidel-carbon-paper`, `infidel-carbon-dark` |
-| Wallpaper | `InfidelCarbon`, light and dark |
+| Wallpaper | `InfidelCarbon`, light and dark; `InfidelCarbonPaper` |
 | Icons | separate: [kde-carbon-icons](../kde-carbon-icons) |
 
 ## Install
