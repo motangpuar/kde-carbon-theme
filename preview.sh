@@ -1,5 +1,5 @@
 #!/usr/bin/bash
-# Render the theme in a private off-screen session: preview.sh <white|paper|gray100> <outdir> [desktop|lock|controls|login|menus]
+# Render the theme in a private off-screen session: preview.sh <white|paper|gray100> <outdir> [desktop|lock|controls|login|menus|splash|logout]
 # Own runtime dir, config and D-Bus, so the running desktop is not touched.
 set -u
 V=$1; O=$(realpath -m "$2"); WHAT=${3:-desktop}; ROOT=$(dirname "$(realpath "$0")"); mkdir -p "$O"
@@ -47,6 +47,20 @@ elif [ "$WHAT" = login ]; then
   shot 7 login
   kill %1; timeout 15 /usr/bin/plasma-login-wallpaper >"$O/login-wallpaper.log" 2>&1 &
   shot 5 login-wallpaper
+elif [ "$WHAT" = logout ]; then
+  # Opens over a window, through the same D-Bus service as the real one. Nothing is pressed, and "all" has no countdown.
+  mkdir -p "$T/data/dbus-1/services"
+  printf '[D-BUS Service]\nName=org.kde.LogoutPrompt\nExec=%s\n' "$ROOT/logout/logout-greeter" > "$T/data/dbus-1/services/org.kde.LogoutPrompt.service"
+  gdbus call --session -d org.freedesktop.DBus -o / -m org.freedesktop.DBus.ReloadConfig >/dev/null 2>&1
+  timeout 15 dolphin --new-window /usr/share >/dev/null 2>&1 &
+  sleep 3; timeout 10 gdbus call --session -d org.kde.LogoutPrompt -o /LogoutPrompt -m org.kde.LogoutPrompt.promptAll >"$O/logout.log" 2>&1
+  shot 3 logout
+elif [ "$WHAT" = splash ]; then
+  # Test mode closes the splash after a few seconds, so each frame gets its own run.
+  for i in ${FRAMES:-0.6 1.1 1.6}; do
+    timeout 6 ksplashqml --nofork --test ${SPLASH:-infidel-carbon-$V} >>"$O/splash.log" 2>&1 & A=$!
+    shot $i splash-$i; kill $A 2>/dev/null; wait $A 2>/dev/null
+  done
 elif [ "$WHAT" = controls ]; then
   mkdir -p "$T/data/plasma/plasmoids"; cp -r "$ROOT/gallery" "$T/data/plasma/plasmoids/infidel.carbon.gallery"
   printf '[1]\nDescription=max\nmaximizehoriz=true\nmaximizehorizrule=3\nmaximizevert=true\nmaximizevertrule=3\nwmclass=plasmawindowed\nwmclassmatch=2\n\n[General]\ncount=1\nrules=1\n' > "$T/config/kwinrulesrc"

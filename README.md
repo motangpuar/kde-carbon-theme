@@ -9,10 +9,12 @@ A KDE Plasma 6 theme after the IBM Carbon design system, in white, paper (warm g
 | Part | Names |
 |---|---|
 | Global themes, with splash | `infidel-carbon-white`, `infidel-carbon-paper`, `infidel-carbon-gray100` |
+| More splashes, on Paper | `infidel-splash-dots`, `-clock`, `-horizon`, `-ink`, `-daily` |
 | Plasma themes | `infidel-carbon-light`, `infidel-carbon-paper`, `infidel-carbon` |
 | Colours | `InfidelCarbonWhite`, `InfidelCarbonPaper`, `InfidelCarbonGray100` |
 | Window frames | `infidel-carbon-white`, `infidel-carbon-paper`, `infidel-carbon-dark` |
 | Wallpaper | `InfidelCarbon`, light and dark; `InfidelCarbonPaper` |
+| Logout screen | Plasma's own, with the theme's background (`logout/`) |
 | Icons | separate: [kde-carbon-icons](../kde-carbon-icons) |
 
 ## Install
@@ -39,7 +41,7 @@ pkexec bash $PWD/login-install.sh undo
 ## Work on it
 
 - Edit `build.py`, not `out/`. Each build checks text contrast (4.5:1 or more) and the files.
-- See it first: `./preview.sh white|paper|gray100 <folder> [desktop|lock|controls|login|menus]` renders in a private off-screen session.
+- See it first: `./preview.sh white|paper|gray100 <folder> [desktop|lock|controls|login|menus|splash|logout]` renders in a private off-screen session.
 
 ## Licence
 
