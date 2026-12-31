@@ -1,5 +1,5 @@
 #!/usr/bin/bash
-# Render the theme in a private off-screen session: preview.sh <white|paper|gray100> <outdir> [desktop|lock|controls|login|menus|splash|logout]
+# Render the theme in a private off-screen session: preview.sh <white|paper|gray100> <outdir> [desktop|lock|controls|login|menus|splash|logout|union]
 # Own runtime dir, config and D-Bus, so the running desktop is not touched.
 set -u
 V=$1; O=$(realpath -m "$2"); WHAT=${3:-desktop}; ROOT=$(dirname "$(realpath "$0")"); mkdir -p "$O"
@@ -28,6 +28,11 @@ k kscreenlockerrc --group Greeter --key WallpaperPlugin org.kde.image
 k kscreenlockerrc --group Greeter --group Wallpaper --group org.kde.image --group General --key Image "file://$T/data/wallpapers/$WP/contents/$M/3840x2160.png"
 cat > "$T/inner.sh" <<'I'
 shot() { sleep "$1"; [ -S "$XDG_RUNTIME_DIR/$WAYLAND_DISPLAY" ] && kill -0 $PPID 2>/dev/null || exit; timeout 20 spectacle -b -n -f -o "$O/$V-$2.png" 2>/dev/null; }
+if [ "$WHAT" = union ] || [ -n "${UNION:-}" ]; then
+  # Apps drawn by Union with the Carbon style. UNION=1 does the same for "menus".
+  mkdir -p "$XDG_DATA_HOME/union/styles"; python3 "$ROOT/union.py" "$XDG_DATA_HOME/union/styles"
+  export QT_STYLE_OVERRIDE=Union QT_QUICK_CONTROLS_STYLE=org.kde.union UNION_STYLE_NAME=infidel-carbon
+fi
 if [ "$WHAT" = lock ]; then
   timeout 40 /usr/libexec/kscreenlocker_greet --testing --immediateLock >"$O/lock.log" 2>&1 &
   shot 7 lock
@@ -42,6 +47,12 @@ elif [ "$WHAT" = menus ]; then
   timeout 30 konsole --separate >/dev/null 2>&1 & A=$!
   sleep 3; D=$(svc konsole); act $D /konsole/MainWindow_1 new-tab; act $D /konsole/MainWindow_1 new-tab; act $D /konsole/MainWindow_1 hamburger_menu; shot 2 menu-konsole; kill $A
   timeout 20 systemsettings kcm_keyboard >/dev/null 2>&1 & shot 5 settings
+elif [ "$WHAT" = union ]; then
+  # KDE apps drawn by Union with the Carbon style: old widgets, QML pages, and real apps.
+  (timeout 9 oxygen-demo6 ${DEMO:-} 2>&1; echo "demo exit $?") >"$O/union.log" & shot 5 union-demo; wait %1
+  (timeout 11 systemsettings kcm_keyboard 2>&1; echo "settings exit $?") >>"$O/union.log" & shot 7 union-settings; wait %2
+  (timeout 9 dolphin --new-window /usr/share /usr/lib 2>&1; echo "dolphin exit $?") >>"$O/union.log" & shot 5 union-dolphin; wait %3
+  (timeout 9 kate -n "$ROOT/build.py" "$ROOT/README.md" 2>&1; echo "kate exit $?") >>"$O/union.log" & shot 5 union-kate; wait %4
 elif [ "$WHAT" = login ]; then
   timeout 30 /usr/libexec/plasma-login-greeter --test >"$O/login.log" 2>&1 &
   shot 7 login

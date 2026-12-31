@@ -1,0 +1,13 @@
+/* The Plasma theme's colours under short names. Plasma writes the @..._breeze ones from the colour scheme.
+   page: content   case: bars, fields, cards   fill: buttons   ink: text */
+@define-color page @theme_base_color_breeze;
+@define-color case @theme_bg_color_breeze;
+@define-color fill @theme_button_background_normal_breeze;
+@define-color ink @theme_fg_color_breeze;
+@define-color blue @theme_selected_bg_color_breeze;
+@define-color subtle alpha(@theme_fg_color_breeze, 0.16);
+@define-color strong alpha(@theme_fg_color_breeze, 0.45);
+@define-color hover alpha(@theme_fg_color_breeze, 0.12);
+@define-color picked alpha(@theme_fg_color_breeze, 0.16);
+@define-color pressed alpha(@theme_fg_color_breeze, 0.24);
+@define-color line mix(@theme_bg_color_breeze, @theme_fg_color_breeze, 0.45);

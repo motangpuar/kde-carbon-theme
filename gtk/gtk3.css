@@ -1,0 +1,102 @@
+
+/* ---- Infidel Carbon on top of Breeze GTK. Sizes follow the Plasma theme in build.py. ---- */
+.background, .background > * , popover, tooltip, menu { font-size: 14px; }
+.background, dialog, messagedialog, .dialog-vbox, dialog > box, notebook > stack, viewport, stack { background-color: @page; color: @ink; }
+.csd.background, window.csd headerbar { background-clip: border-box; }
+decoration { border-radius: 0; box-shadow: 0 0 0 1px @line, 0 0 12px rgba(0, 0, 0, .3); margin: 12px; }
+decoration:backdrop { box-shadow: 0 0 0 1px @subtle, 0 0 12px rgba(0, 0, 0, .14); }
+.maximized decoration, .fullscreen decoration, .tiled decoration { box-shadow: none; margin: 0; }
+
+headerbar, window headerbar.titlebar, .titlebar:not(headerbar) { min-height: 32px; padding: 0; background: @case; color: @ink; border: none; border-bottom: 1px solid @subtle; box-shadow: none; }
+headerbar > *, headerbar > box > * { margin: 0; }
+/* GTK 3 measures the bar with a title and a subtitle outside any window. Tiny there, real size inside a window. */
+.title, .subtitle { font-size: 1px; padding: 0; }
+window .title { font-size: 14px; } window .subtitle { font-size: 11px; }
+window headerbar .title { font-weight: 600; padding: 0 8px; } window headerbar .subtitle { padding: 0 8px; }
+headerbar entry, headerbar spinbutton:not(.vertical) { background: @page; margin: 0; }
+headerbar separator.titlebutton { min-width: 0; margin: 0; opacity: 0; }
+
+button, headerbar button { min-height: 18px; min-width: 16px; padding: 7px 8px; margin: 0; font-weight: 400; background: @fill; color: @ink; border: none; box-shadow: none; outline: 2px solid transparent; outline-offset: -2px; }
+button.text-button, headerbar button.text-button { padding: 7px 12px; }
+button.image-button, headerbar button.image-button { padding: 7px; min-width: 18px; }
+button:hover:not(:checked):not(:active) { background: mix(@fill, @ink, 0.12); border: none; }
+button:active { background: mix(@fill, @ink, 0.32); border: none; }
+button:checked { background: mix(@fill, @ink, 0.16); border: none; box-shadow: inset 0 -2px @blue; }
+button:focus:not(:active):not(:checked) { box-shadow: inset 0 0 0 2px @blue; }
+button:disabled { background: alpha(@fill, 0.6); color: alpha(@ink, 0.45); border: none; }
+button.flat:not(:checked):not(:active), toolbar button:not(:checked):not(:active), headerbar button:not(.suggested-action):not(.destructive-action):not(:checked):not(:active) { background: transparent; border: none; box-shadow: none; }
+button.flat:hover:not(:checked):not(:active):not(:disabled), toolbar button:hover:not(:checked):not(:active):not(:disabled), headerbar button:not(.suggested-action):not(.destructive-action):hover:not(:checked):not(:active):not(:disabled) { background: @hover; }
+button.flat:checked, toolbar button:checked, headerbar button:not(.suggested-action):not(.destructive-action):checked { background: @picked; box-shadow: inset 0 -2px @blue; border: none; }
+button.suggested-action, headerbar button.suggested-action { background: @blue; border: none; }
+button.suggested-action:hover:not(:checked):not(:active) { background: mix(@blue, #000000, 0.12); }
+button.suggested-action:active { background: #002d9c; }
+button.destructive-action, headerbar button.destructive-action { background: #da1e28; border: none; }
+button.destructive-action:hover:not(:checked):not(:active) { background: #b81921; }
+button.destructive-action:active { background: #750e13; }
+button.suggested-action:not(:disabled), button.destructive-action:not(:disabled), button.suggested-action:not(:disabled) label, button.destructive-action:not(:disabled) label, button.suggested-action:not(:disabled) image, button.destructive-action:not(:disabled) image { color: #ffffff; }
+button.suggested-action:disabled, button.destructive-action:disabled { background: @fill; }
+dialog headerbar button.titlebutton, dialog .titlebar button.titlebutton, window headerbar button.titlebutton, window .titlebar button.titlebutton, window .titlebar.default-decoration button.titlebutton { min-width: 40px; min-height: 32px; padding: 0; margin: 0; background: transparent; border: none; box-shadow: none; color: @ink; }
+dialog headerbar button.titlebutton:hover, window headerbar button.titlebutton:hover, window .titlebar button.titlebutton:hover { background: @hover; }
+window headerbar button.titlebutton.close:not(.suggested-action):not(.destructive-action):hover:not(:checked):not(:active):not(:disabled), window .titlebar button.titlebutton.close:hover, dialog headerbar button.titlebutton.close:not(.suggested-action):not(.destructive-action):hover:not(:checked):not(:active):not(:disabled) { background: #da1e28; color: #ffffff; }
+combobox button.combo, combobox > box > button { padding: 5px 8px; }
+combobox arrow, button arrow.down, combobox button.combo arrow { -gtk-icon-source: -gtk-icontheme("pan-down-symbolic"); min-width: 16px; min-height: 16px; }
+
+entry, spinbutton:not(.vertical) { min-height: 32px; padding: 0 12px; background: @case; color: @ink; border: none; box-shadow: inset 0 -1px @strong; }
+entry:focus, spinbutton:focus:not(.vertical) { border: none; box-shadow: inset 0 0 0 2px @blue; }
+entry:disabled, spinbutton:disabled:not(.vertical) { background: alpha(@case, 0.6); color: alpha(@ink, 0.45); border: none; box-shadow: none; }
+spinbutton:not(.vertical) { padding: 0; }
+spinbutton:not(.vertical) entry { min-height: 32px; padding: 0 12px; background: transparent; border: none; box-shadow: none; margin: 0; }
+spinbutton:not(.vertical) button { min-width: 16px; min-height: 16px; margin: 6px 0; padding: 2px 11px; background: transparent; border: none; border-left: 1px solid @subtle; }
+spinbutton:not(.vertical) button:hover:not(:checked):not(:active) { background: @hover; border-left: 1px solid @subtle; }
+
+check, radio { min-width: 14px; min-height: 14px; margin: 0; padding: 0; border: 1px solid @ink; background: transparent; box-shadow: none; color: @ink; }
+checkbutton check, radiobutton radio { margin-right: 8px; }
+check:checked, check:indeterminate { background: @ink; border-color: @ink; color: @page; }
+radio:checked, radio:indeterminate { background: transparent; border-color: @ink; color: @ink; }
+check:disabled, radio:disabled { opacity: .45; }
+/* GTK 3 sizes a switch by its on and off texts, so they are set to nothing. */
+switch { min-width: 30px; min-height: 14px; padding: 0; margin: 0; font-size: 0; border: 1px solid @ink; border-radius: 0; background: transparent; }
+switch:checked { background: @blue; border: 1px solid @blue; }
+switch slider, switch:dir(ltr):checked slider, switch:dir(ltr):not(:checked) slider { min-width: 8px; min-height: 8px; margin: 3px; border: none; border-radius: 0; box-shadow: none; background: @ink; }
+switch:checked slider, switch:dir(ltr):checked slider { background: #ffffff; }
+switch:focus { box-shadow: 0 0 0 1px @page, 0 0 0 3px @blue; }
+switch:disabled { opacity: .45; }
+
+scale { padding: 9px; min-height: 0; min-width: 0; }
+scale trough { min-height: 2px; min-width: 2px; border: none; margin: 0; background: alpha(@ink, 0.24); }
+scale highlight, scale:hover highlight { min-height: 2px; min-width: 2px; border: none; margin: 0; background: @blue; }
+scale slider, scale slider:hover, scale slider:active, scale slider:focus { min-width: 14px; min-height: 14px; margin: -6px; border: none; box-shadow: none; border-radius: 50%; background: @ink; }
+progressbar trough, progressbar progress, progressbar.horizontal trough, progressbar.horizontal progress { min-height: 4px; min-width: 4px; border: none; margin: 0; }
+progressbar trough { background: alpha(@ink, 0.24); } progressbar progress { background: @blue; }
+
+notebook, notebook.frame { background: @page; border: none; box-shadow: none; }
+notebook > header, notebook.frame > header { background: transparent; border: none; border-bottom: 1px solid @subtle; padding: 0; margin: 0; box-shadow: none; }
+notebook > stack, notebook > stack:not(:only-child), notebook.frame > stack, notebook.frame > stack:not(:only-child) { background: @page; border: none; box-shadow: none; }
+notebook > header.top, notebook > header.bottom, notebook > header.left, notebook > header.right { box-shadow: none; }
+SIDES
+list { background: @page; }
+row { padding: 0; } row.activatable:hover { background: @hover; }
+.sidebar row, .navigation-sidebar row { min-height: 20px; padding: 6px 12px; }
+.sidebar, .sidebar:dir(ltr), .sidebar:dir(rtl), .sidebar.left:dir(ltr), .sidebar.right:dir(rtl), stacksidebar, placessidebar { background: @case; border: none; } .sidebar, .sidebar * { box-shadow: none; } .sidebar row:not(:selected) { background: transparent; }
+.sidebar row.activatable:not(:selected):hover { background: @hover; }
+.sidebar list, stacksidebar list, placessidebar list { background: transparent; }
+row:selected, .sidebar row:selected, placessidebar row:selected, stacksidebar row:selected, treeview.view:selected, iconview:selected { background: @picked; color: @ink; box-shadow: inset 3px 0 @blue; }
+row:selected label, row:selected image, treeview.view:selected { color: @ink; }
+treeview.view header button { background: @case; font-weight: 600; border: none; border-bottom: 1px solid @subtle; }
+frame > border, scrolledwindow.frame, .frame { border-color: @subtle; }
+
+menu, .menu, .context-menu, popover.background { background: @page; color: @ink; border: 1px solid @subtle; box-shadow: 0 0 10px rgba(0, 0, 0, .3); }
+menu, .menu, .context-menu { padding: 4px 0; box-shadow: none; }
+popover.background { padding: 0; }
+menu menuitem, popover modelbutton.flat { min-height: 20px; padding: 6px 12px; border: none; background: transparent; }
+menu menuitem:hover, popover modelbutton.flat:hover { background: @hover; color: @ink; box-shadow: none; }
+menu menuitem:hover label, menu menuitem:hover accelerator { color: @ink; }
+menubar { background: @case; box-shadow: none; } menubar > menuitem { padding: 6px 8px; } menubar > menuitem:hover { background: @hover; color: @ink; box-shadow: none; }
+tooltip, tooltip.background { background: @fill; color: @ink; border: none; box-shadow: none; } tooltip * { color: @ink; }
+toolbar, .toolbar, actionbar > revealer > box { background: @case; border: none; padding: 4px 8px; }
+statusbar { background: @case; border-top: 1px solid @subtle; }
+scrollbar { background: transparent; border: none; } scrollbar trough { background: transparent; border: none; } scrollbar slider { background: alpha(@ink, 0.4); border: 2px solid transparent; background-clip: padding-box; min-width: 6px; min-height: 6px; }
+scrollbar slider:hover, scrollbar slider:active { background-color: alpha(@ink, 0.7); }
+separator { background: @subtle; }
+.view:selected, iconview:selected, iconview.view:selected, iconview .cell:selected, iconview .cell:selected:focus { background: @picked; color: @ink; }
+undershoot, undershoot.top, undershoot.bottom, undershoot.left, undershoot.right { background: none; }

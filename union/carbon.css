@@ -1,0 +1,142 @@
+/* Infidel Carbon for KDE's Union style engine, added after a copy of its Breeze style by union.py. */
+:root {
+    --ink: var(--window-text-color);
+    --case: var(--window-background-color);
+    --subtle: modify-color(var(--window-text-color) set-alpha 0.16);
+    --strong: modify-color(var(--window-text-color) set-alpha 0.45);
+    --hover: modify-color(var(--window-text-color) set-alpha 0.12);
+    --picked: modify-color(var(--window-text-color) set-alpha 0.16);
+    --press: modify-color(var(--window-text-color) set-alpha 0.24);
+    --ring: 2px solid var(--highlight-color);
+    --fill-hover: mix(var(--button-active-background-color), var(--window-text-color), 0.12);
+    --fill-press: mix(var(--button-active-background-color), var(--window-text-color), 0.32);
+    --track: mix(var(--window-background-color), var(--window-text-color), 0.24);
+}
+/* Buttons: flat blocks, blue only for focus and "on". */
+button, combobox, roundbutton, delaybutton, toolbutton.raised {
+    border: none; border-radius: 0px; box-shadow: none;
+    background-color: var(--button-active-background-color);
+    &:hovered { border: none; background-color: var(--fill-hover); }
+    &:pressed { border: none; background-color: var(--fill-press); }
+    &:checked { border: none; border-bottom: var(--ring); background-color: mix(var(--button-active-background-color), var(--window-text-color), 0.16); }
+    &:visual-focus { border: var(--ring); outline: none; }
+    &:disabled { border: none; color: modify-color(var(--window-text-color) set-alpha 0.45); }
+}
+toolbutton, button.flat, combobox.flat, roundbutton.flat {
+    border: none; border-radius: 0px; background: none;
+    &:hovered { border: none; background-color: var(--hover); }
+    &:pressed { border: none; background-color: var(--press); }
+    &:checked { border: none; border-bottom: var(--ring); background-color: var(--picked); }
+    &:visual-focus { border: var(--ring); outline: none; }
+    &:disabled { border: none; background: none; }
+    toolbar.header &:checked, applicationheader &:checked { border: none; border-bottom: var(--ring); background-color: var(--picked); }
+    toolbar.header &:pressed, applicationheader &:pressed { border: none; background-color: var(--press); }
+}
+
+/* Fields: grey box, line below, blue frame when active. */
+textfield, textarea, spinbox, searchfield {
+    border: none; border-bottom: 1px solid var(--strong); border-radius: 0px;
+    background-color: var(--case);
+    &:hovered { border: none; border-bottom: 1px solid var(--strong); background-color: mix(var(--window-background-color), var(--window-text-color), 0.06); }
+    &:active-focus, &:visual-focus { border: var(--ring); outline: none; }
+    &:disabled { border: none; }
+}
+toolbar textfield, toolbar searchfield, applicationheader searchfield, applicationheader textfield { background-color: var(--view-background-color); }
+spinbox > indicator {
+    border-radius: 0px;
+    &:hovered { border: none; background-color: var(--hover); }
+    &:pressed { border: none; background-color: var(--press); }
+}
+
+/* Choices: black box, round radio, square switch. */
+checkbox > indicator, checkdelegate > indicator, itemviewitem > checkbox { border: 1px solid var(--ink); border-radius: 0px; box-shadow: none; background-color: transparent; }
+checkbox, checkdelegate, menuitem {
+    &:checked > indicator { border: none; background-color: var(--ink); background-image: url("../images/checkmark.svg") mask var(--view-background-color); }
+    &:disabled > indicator { border: 1px solid var(--strong); background-color: transparent; }
+    &:checked:disabled > indicator { border: none; background-color: var(--strong); }
+}
+radiobutton, radiodelegate { &:checked > indicator { border: 1px solid var(--ink); background-color: transparent; background-image: url("../images/radio.svg") mask var(--ink); } }
+itemviewitem > checkbox:checked { border: none; background-color: var(--ink); }
+radiobutton > indicator, radiodelegate > indicator { border: 1px solid var(--ink); box-shadow: none; background-color: transparent; }
+switch, switchdelegate {
+    & > indicator {
+        width: 32px; height: 16px; border: 1px solid var(--ink); border-radius: 0px;
+        background-color: transparent;
+        & > handle { width: 8px; height: 8px; margin: 4px; border: none; border-radius: 0px; box-shadow: none; background-color: var(--ink); }
+    }
+    &:hovered > indicator { border: 1px solid var(--ink); }
+    &:checked > indicator { border: 1px solid var(--highlight-color); background-color: var(--highlight-color); & > handle { background-color: #ffffff; } }
+    &:disabled > indicator { border: 1px solid var(--strong); & > handle { background-color: var(--strong); } }
+    &:checked:disabled > indicator { background-color: var(--strong); & > handle { background-color: #ffffff; } }
+}
+
+/* Sliders and progress. */
+progressbar {
+    border: none; border-radius: 0px; background-color: var(--track);
+    &.horizontal { height: 4px; }
+    &.vertical { width: 4px; }
+    & > track, & > chunk { border: none; border-radius: 0px; background-color: var(--highlight-color); }
+}
+slider, rangeslider {
+    border: none; border-radius: 0px; background-color: var(--track);
+    &.horizontal { height: 2px; }
+    &.vertical { width: 2px; }
+    & > fill { border: none; border-radius: 0px; background-color: var(--highlight-color); }
+    & > handle { width: 14px; height: 14px; border: none; border-radius: 7px; box-shadow: none; background-color: var(--ink); }
+}
+slider:pressed > handle, rangeslider > handle:pressed { background-color: var(--ink); border: none; }
+slider:visual-focus > handle, rangeslider > handle:active-focus { border: var(--ring); outline: none; }
+scrollbar {
+    &.horizontal { border-top: none; }
+    &.vertical { border-left: none; }
+    & > handle { border: none; border-radius: 0px; background-color: modify-color(var(--window-text-color) set-alpha 0.4);
+        &:hovered, &:pressed { border: none; background-color: modify-color(var(--window-text-color) set-alpha 0.7); } }
+}
+
+/* Lists: blue rows, because apps take the text of a selected row from the colour scheme, where it is white. */
+itemdelegate, checkdelegate, radiodelegate, switchdelegate, swipedelegate, itemviewitem {
+    border-radius: 0px;
+    &:hovered { border: none; background-color: var(--hover); }
+    &:active-focus { border: none; outline: none; background-color: var(--picked); }
+    &:pressed, &:highlighted { border: none; background-color: var(--highlight-color); color: var(--highlight-text-color); }
+    &[position="middle"], &[position="end"] { &:highlighted { border: none; } }
+}
+graphicsview focusframe { border: 1px solid var(--strong); border-radius: 0px; &:highlighted { border: var(--ring); } }
+
+combobox.editable, combobox[editable="true"] { border-bottom: 1px solid var(--strong); }
+
+/* Menus and popups. */
+menu, popup, tooltip, dialog { border-radius: 0px; border: 1px solid var(--subtle); }
+menu { padding: 0px; padding-top: 4px; padding-bottom: 4px; background-color: var(--view-background-color); }
+menuitem {
+    border-radius: 0px;
+    &:hovered, &.with-submenu:highlighted { border: none; background-color: var(--hover); }
+    &:pressed, &.with-submenu:pressed { border: none; background-color: var(--press); color: var(--window-text-color); }
+}
+menubaritem {
+    border-radius: 0px;
+    &:hovered, &:highlighted { border: none; background-color: var(--hover); }
+    &:pressed { background-color: var(--press); color: var(--window-text-color); }
+}
+
+/* Tabs: grey block, blue line on the inner edge. */
+tabbutton, tabbutton.immutable {
+    height: 32px; border: none; border-radius: 0px; background-color: transparent; color: var(--window-text-color);
+    &[direction="top"], &[direction="bottom"], &[direction="left"], &[direction="right"] { border: none; border-radius: 0px; }
+    &:hovered, &:pressed { background-color: var(--hover); color: var(--window-text-color); }
+    &:checked, &:highlighted {
+        border: none; border-radius: 0px; background-color: modify-color(var(--window-text-color) set-alpha 0.08);
+        &[direction="top"] { border: none; border-bottom: var(--ring); border-radius: 0px; }
+        &[direction="bottom"] { border: none; border-top: var(--ring); border-radius: 0px; }
+        &[direction="left"] { border: none; border-left: 3px solid var(--highlight-color); border-radius: 0px; }
+        &[direction="right"] { border: none; border-right: 3px solid var(--highlight-color); border-radius: 0px; }
+    }
+    & > closebutton { &:hovered, &:pressed { border-radius: 0px; } }
+}
+
+card { border-radius: 0px; border: 1px solid var(--subtle); box-shadow: none; &:hovered { background-color: var(--hover); } &:pressed { background-color: var(--press); } }
+chip { border: none; border-radius: 0px; background-color: var(--button-active-background-color); }
+navigationtabbutton { border-radius: 0px; &:hovered { background-color: var(--hover); } &:checked { border: none; border-top: var(--ring); background-color: var(--picked); } }
+inlinemessage { border-radius: 0px; border: none; border-left: 3px solid var(--highlight-color);
+    &[type="positive"] { border: none; border-left: 3px solid var(--positive-text); } &[type="warning"] { border: none; border-left: 3px solid var(--neutral-text); } &[type="error"] { border: none; border-left: 3px solid var(--negative-text); } }
+frame, groupbox, framemenu, framewindow { border-radius: 0px; }
