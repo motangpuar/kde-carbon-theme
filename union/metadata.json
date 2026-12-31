@@ -1,0 +1,9 @@
+{
+    "input-type": "css",
+    "input-version": 1,
+    "name": "Infidel Carbon (Union)",
+    "description": "After IBM Carbon: square, one blue. Loads the Breeze style, then overrides it. Not an IBM product.",
+    "version": "1.0",
+    "license": "GPL-3.0-or-later",
+    "authors": ["Yosafat Marselino"]
+}

@@ -297,20 +297,29 @@ def plasma(ID, name, about, shell):
     def ring(cx, cy, r, c, sw=1, op=1):
         return f'<circle cx="{cx}" cy="{cy}" r="{r}" class="ColorScheme-{c}" fill="none" stroke="currentColor" stroke-width="{sw}" stroke-opacity="{op}"/>'
 
-    # Carbon small toggle, 32 x 16. The one round control Carbon has.
+    # Toggle, square: a hairline frame with a small black knob, solid blue with a white knob when on.
+    # Plasma starts the "on" bar 1 px further right, so the left hairline sits 1 px in and the knobs differ by 1 px.
     s = Svg()
-    s.hint("hint-bar-size", 32, 16)
-    for name, c, op in (("inactive", "Text", 0.42), ("active", "PositiveText", 1)):
-        y = s.y
-        s.body.append(f'<path id="{name}-left" {col(c, op)} d="M16 {y}a8 8 0 0 0 0 16z"/>')
-        s.body.append(rect(16, y, 8, 16, c, op, f"{name}-center"))
-        s.body.append(f'<path id="{name}-right" {col(c, op)} d="M24 {y}a8 8 0 0 1 0 16z"/>'); s.y += 24
-    s.add("handle", 16, 16, lambda x, y: circle(x + 8, y + 8, 5, "#ffffff"))
-    s.add("handle-hover", 16, 16, lambda x, y: circle(x + 8, y + 8, 5, "#ffffff"))
-    s.add("handle-pressed", 16, 16, lambda x, y: circle(x + 8, y + 8, 5, "#ffffff"))
-    s.add("handle-focus", 20, 20, lambda x, y: ring(x + 10, y + 10, 9, "Highlight", 2))
+    s.hint("hint-bar-size", 34, 16)
+    for part, w, h, lines in (
+            ("topleft", 4, 4, ((1, 0, 3, 1), (1, 1, 1, 3))), ("top", 22, 4, ((0, 0, 22, 1),)), ("topright", 4, 4, ((0, 0, 4, 1), (3, 1, 1, 3))),
+            ("left", 4, 8, ((1, 0, 1, 8),)), ("center", 22, 8, ()), ("right", 4, 8, ((3, 0, 1, 8),)),
+            ("bottomleft", 4, 4, ((1, 3, 3, 1), (1, 0, 1, 3))), ("bottom", 22, 4, ((0, 3, 22, 1),)), ("bottomright", 4, 4, ((0, 3, 4, 1), (3, 0, 1, 3)))):
+        s.add(f"inactive-{part}", w, h, lambda x, y: "".join(rect(x + a, y + b, c, d, "Text") for a, b, c, d in lines))
+        s.add(f"active-{part}", w, h, lambda x, y: rect(x, y, w, h, "Highlight"))
+    s.add("handle", 16, 16, lambda x, y: rect(x + 5, y + 4, 8, 8, "Text"))
+    s.add("handle-active", 16, 16, lambda x, y: rect(x + 4, y + 4, 8, 8, "#ffffff"))
+    # Plasma has one hover knob for on and off, so it must show on both.
+    for n in ("handle-hover", "handle-pressed"):
+        s.add(n, 16, 16, lambda x, y: rect(x + 4.5, y + 4, 8, 8, "Text") + rect(x + 5.5, y + 5, 6, 6, "#ffffff"))
+    s.add("handle-focus", 20, 20, lambda x, y: f'<rect x="{x+3.5}" y="{y+3.5}" width="13" height="13" class="ColorScheme-Highlight" fill="none" stroke="currentColor" stroke-width="1"/>')
     s.add("handle-shadow", 16, 16, lambda x, y: "")
     s.hint("hint-stretch-borders"); save(s, "widgets/switch")
+
+    # Checkbox: Plasma draws a small button and puts this over it when ticked. A black box with a light tick.
+    s = Svg()
+    s.add("checkbox", 16, 16, lambda x, y: rect(x, y, 16, 16, "Text") + f'<path d="M{x+3.5} {y+8.2}l3 3 6-6.2" class="ColorScheme-ViewBackground" fill="none" stroke="currentColor" stroke-width="1.6"/>')
+    s.add("radiobutton", 16, 16, lambda x, y: circle(x + 8, y + 8, 4, "Text")); save(s, "widgets/checkmarks")
 
     s = Svg()
     s.hint("hint-handle-size", 16, 16)
