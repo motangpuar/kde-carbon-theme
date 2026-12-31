@@ -1,0 +1,174 @@
+/* Infidel Carbon for GTK 4 and libadwaita, loaded as user style from ~/.config/gtk-4.0/gtk.css.
+   Sizes follow the Plasma theme in build.py: controls 32 px, title bar 32 px, window buttons 40 px, text 14 px. */
+@import 'infidel-carbon-names.css';
+
+:root {
+  --accent-bg-color: @blue; --accent-fg-color: #ffffff; --accent-color: @link_color_breeze;
+  --destructive-bg-color: #da1e28; --destructive-fg-color: #ffffff; --destructive-color: @error_color_breeze;
+  --error-bg-color: #da1e28; --error-fg-color: #ffffff; --error-color: @error_color_breeze;
+  --success-bg-color: #198038; --success-fg-color: #ffffff; --success-color: @success_color_breeze;
+  --warning-bg-color: #f1c21b; --warning-fg-color: #161616; --warning-color: @warning_color_breeze;
+  --window-bg-color: @page; --window-fg-color: @ink; --view-bg-color: @page; --view-fg-color: @ink;
+  --headerbar-bg-color: @case; --headerbar-fg-color: @ink; --headerbar-backdrop-color: @case; --headerbar-border-color: @subtle; --headerbar-shade-color: @subtle; --headerbar-darker-shade-color: @subtle;
+  --sidebar-bg-color: @case; --sidebar-fg-color: @ink; --sidebar-backdrop-color: @case; --sidebar-border-color: @subtle; --sidebar-shade-color: @subtle;
+  --secondary-sidebar-bg-color: @case; --secondary-sidebar-fg-color: @ink; --secondary-sidebar-backdrop-color: @case; --secondary-sidebar-border-color: @subtle; --secondary-sidebar-shade-color: @subtle;
+  --card-bg-color: @case; --card-fg-color: @ink; --card-shade-color: @subtle;
+  --dialog-bg-color: @page; --dialog-fg-color: @ink; --popover-bg-color: @page; --popover-fg-color: @ink; --popover-shade-color: @subtle;
+  --overview-bg-color: @case; --thumbnail-bg-color: @page; --thumbnail-fg-color: @ink;
+  --window-radius: 0px; --dim-opacity: 0.72; --border-opacity: 16%;
+}
+
+* { border-radius: 0; }
+radio, scale > trough > slider, scale > trough > highlight > slider, avatar, spinner { border-radius: 9999px; }
+
+/* Text. Pixels, because the point size is scaled twice: once by GTK's DPI, once by the screen scale. */
+window, popover, tooltip { font-size: 14px; }
+.title-1 { font-size: 28px; font-weight: 400; } .title-2 { font-size: 20px; font-weight: 400; } .title-3 { font-size: 16px; font-weight: 600; } .title-4, .heading { font-size: 14px; font-weight: 600; }
+.caption, .caption-heading, .subtitle, row .subtitle { font-size: 12px; }
+
+/* Window: the frame's hairline and soft shadow. */
+window, .background { background-color: @page; color: @ink; }
+popover, popover.background { background: none; box-shadow: none; }
+.view, list, listview, columnview, gridview, treeview.view, textview { background-color: @page; color: @ink; }
+.sidebar, placessidebar, stacksidebar { background: @case; }
+window.csd { background-color: @page; box-shadow: 0 0 12px rgba(0, 0, 0, .3); outline: 1px solid @line; outline-offset: -1px; }
+window.csd:backdrop { box-shadow: 0 0 12px rgba(0, 0, 0, .14); outline-color: @subtle; }
+window.dialog.csd, dialog > sheet { background-color: @page; }
+
+/* Title bar: 32 px, everything in it fills the full height. */
+headerbar { min-height: 32px; padding: 0; background: @case; color: @ink; border: none; border-bottom: 1px solid @subtle; box-shadow: none; }
+headerbar > windowhandle > box { padding: 0; min-height: 32px; border-spacing: 0; }
+headerbar box.start, headerbar box.end { border-spacing: 0; }
+headerbar .title, windowtitle .title { font-size: 14px; font-weight: 600; padding: 0 8px; }
+headerbar .subtitle, windowtitle .subtitle { font-size: 11px; }
+headerbar button, headerbar menubutton > button { margin: 0; min-height: 18px; min-width: 18px; padding: 7px; background: transparent; box-shadow: none; }
+headerbar button.text-button, headerbar menubutton > button.text-button { padding: 7px 12px; }
+headerbar entry, headerbar spinbutton { margin: 0; min-height: 31px; background: @page; }
+headerbar separator, headerbar menubutton, headerbar dropdown, headerbar splitbutton, headerbar viewswitcher { margin: 0; }
+headerbar windowcontrols.end > button:last-child { padding: 0; }
+windowcontrols, headerbar windowcontrols.start, headerbar windowcontrols.end { margin: 0; padding: 0; border-spacing: 0; }
+headerbar windowcontrols > button, headerbar windowcontrols > button.image-button { min-width: 40px; min-height: 32px; padding: 0; margin: 0; background: transparent; box-shadow: none; }
+headerbar windowcontrols > button > image { min-width: 16px; min-height: 16px; padding: 0; margin: 0; background: transparent; box-shadow: none; }
+windowcontrols > image { margin: 0 8px; }
+toolbarview > .top-bar.raised, toolbarview > .bottom-bar.raised, .toolbar { box-shadow: none; }
+toolbarview > .bottom-bar { background: @case; border-top: 1px solid @subtle; }
+.toolbar, actionbar > revealer > box { padding: 4px 8px; border-spacing: 4px; }
+
+/* Buttons: 32 px blocks. */
+button { min-height: 18px; min-width: 16px; padding: 7px 8px; font-weight: 400; background: @fill; color: @ink; border: none; box-shadow: none; outline: 0 solid transparent; transition: background-color 70ms; }
+button.text-button { padding: 7px 12px; }
+button.image-button { padding: 7px; min-width: 18px; }
+button:hover { background: mix(@fill, @ink, 0.12); }
+button:active { background: mix(@fill, @ink, 0.32); }
+button:checked { background: mix(@fill, @ink, 0.16); box-shadow: inset 0 -2px @blue; }
+button.flat, .toolbar button, headerbar button:not(.suggested-action):not(.destructive-action), row button.flat, tabbar button, searchbar button, .linked button.flat { background: transparent; }
+button.flat:hover, .toolbar button:hover, headerbar button:not(.suggested-action):not(.destructive-action):hover, tabbar button:hover, windowcontrols > button:hover { background: @hover; }
+button.flat:active, .toolbar button:active, headerbar button:not(.suggested-action):not(.destructive-action):active, windowcontrols > button:active { background: @pressed; }
+button.flat:checked, .toolbar button:checked, headerbar button:not(.suggested-action):not(.destructive-action):checked { background: @picked; box-shadow: inset 0 -2px @blue; }
+button.suggested-action, headerbar button.suggested-action { background: @blue; color: #ffffff; }
+button.suggested-action:hover { background: mix(@blue, #000000, 0.12); }
+button.suggested-action:active { background: #002d9c; }
+button.destructive-action, headerbar button.destructive-action { background: #da1e28; color: #ffffff; }
+button.destructive-action:hover { background: #b81921; }
+button.destructive-action:active { background: #750e13; }
+button:disabled, headerbar button:disabled { opacity: 1; filter: none; color: alpha(@ink, 0.45); }
+button:disabled:not(.flat) { background: alpha(@fill, 0.6); }
+headerbar button:disabled { background: transparent; }
+button.suggested-action:disabled, button.destructive-action:disabled { background: @fill; color: alpha(@ink, 0.45); }
+button.pill, button.circular { padding: 7px 12px; }
+button.circular, button.circular.image-button { padding: 7px; min-width: 18px; min-height: 18px; }
+headerbar windowcontrols > button.close:hover { background: #da1e28; color: #ffffff; }
+headerbar windowcontrols > button.close:active { background: #a2191f; color: #ffffff; }
+button:focus-visible, menubutton:focus-visible > button, dropdown:focus-visible > button { outline: 2px solid @blue; outline-offset: -2px; }
+dropdown > button { padding: 7px 8px; }
+combobox > box > button.combo { padding: 5px 8px; }
+combobox arrow, dropdown arrow, menubutton arrow, splitbutton arrow { -gtk-icon-source: -gtk-icontheme("pan-down-symbolic"); -gtk-icon-size: 16px; min-width: 16px; min-height: 16px; }
+
+/* Fields: grey box, line below, 2 px blue frame when active. */
+entry, spinbutton:not(.vertical), .card entry { min-height: 32px; padding: 0 12px; background: @case; color: @ink; border: none; box-shadow: inset 0 -1px @strong; outline: 0 solid transparent; }
+entry:hover, spinbutton:not(.vertical):hover { background: mix(@case, @ink, 0.06); }
+entry:focus-within, spinbutton:not(.vertical):focus-within { outline: 2px solid @blue; outline-offset: -2px; box-shadow: none; }
+entry:disabled { color: alpha(@ink, 0.45); box-shadow: none; }
+spinbutton:not(.vertical) { padding: 0; }
+spinbutton:not(.vertical) > text { min-height: 32px; padding: 0 12px; background: transparent; box-shadow: none; }
+spinbutton:not(.vertical) > button.image-button { min-width: 16px; min-height: 16px; margin: 6px 0; padding: 2px 11px; background: transparent; border: none; border-left: 1px solid @subtle; }
+spinbutton:not(.vertical) > button.image-button:hover { background: @hover; }
+row.entry, row.spin, row entry { background: transparent; }
+textview, textview > text { background: @page; }
+
+/* Choices. */
+check, radio { min-width: 14px; min-height: 14px; padding: 0; margin: 0; border: 1px solid @ink; background: transparent; color: @ink; box-shadow: none; -gtk-icon-size: 14px; }
+checkbutton { border-spacing: 8px; padding: 0; }
+check:checked, check:indeterminate { background: @ink; color: @page; }
+radio:checked { background: transparent; color: @ink; }
+checkbutton:disabled { opacity: .45; }
+switch { border: 1px solid @ink; min-width: 30px; min-height: 14px; padding: 0; margin: 0; background: transparent; outline: 0 solid transparent; }
+switch:hover { background: @hover; }
+switch:checked, switch:checked:hover { background: @blue; border-color: @blue; }
+switch > slider { border: none; min-width: 8px; min-height: 8px; margin: 3px; background: @ink; box-shadow: none; }
+switch:checked > slider { background: #ffffff; }
+switch > image { -gtk-icon-size: 1px; min-width: 0; min-height: 0; margin: 0; padding: 0; color: transparent; }
+switch:focus-visible { outline: 2px solid @blue; outline-offset: 1px; }
+
+/* Slider and progress. */
+scale { padding: 9px; min-height: 0; }
+scale > trough { border: none; margin: 0; outline: none; min-height: 2px; min-width: 2px; background: alpha(@ink, 0.24); }
+scale > trough > highlight { border: none; margin: 0; min-height: 2px; min-width: 2px; background: @blue; }
+scale > trough > slider { border: none; min-width: 14px; min-height: 14px; margin: -6px; background: @ink; box-shadow: none; }
+scale > trough > slider:hover { box-shadow: 0 0 0 2px @ink; }
+progressbar > trough, progressbar > trough > progress, levelbar > trough > block { min-height: 4px; min-width: 4px; border: none; margin: 0; }
+progressbar > trough { background: alpha(@ink, 0.24); } progressbar > trough > progress { background: @blue; }
+
+/* Tabs: grey block, blue line below. */
+notebook { background: @page; border: none; }
+notebook > header { background: transparent; border: none; border-bottom: 1px solid @subtle; padding: 0; margin: 0; box-shadow: none; }
+notebook > header > tabs, notebook > header > tabs:first-child, notebook > header > tabs:last-child { margin: 0; padding: 0; }
+notebook > stack, notebook > stack:not(:only-child) { background: transparent; border: none; }
+notebook.frame { border: none; }
+notebook > header > tabs > tab, tabbar tab { min-height: 32px; min-width: 24px; padding: 0 12px; margin: 0; border: none; background: transparent; color: @ink; box-shadow: none; font-weight: 400; }
+notebook > header > tabs > tab:first-child, notebook > header > tabs > tab:last-child { margin: 0; }
+notebook > header > tabs > tab > label { margin: 0; font-weight: 400; }
+notebook > header > tabs > tab:hover, tabbar tab:hover { background: @hover; }
+notebook > header > tabs > tab:checked, tabbar tab:selected { background: alpha(@ink, 0.08); box-shadow: inset 0 -2px @blue; }
+notebook > header.left > tabs > tab:checked { box-shadow: inset 3px 0 @blue; }
+notebook > header.right > tabs > tab:checked { box-shadow: inset -3px 0 @blue; }
+tabbar .box { background: @case; padding: 0; border-bottom: 1px solid @subtle; box-shadow: none; }
+viewswitcher > button { padding: 0 12px; margin: 0; font-weight: 400; }
+viewswitcher > button label { font-weight: 400; }
+viewswitcher.narrow > button { padding: 4px 8px; }
+.linked > button { border: none; box-shadow: none; }
+
+/* Lists: grey band with a 3 px blue edge. */
+.navigation-sidebar, .sidebar-pane list { background: transparent; padding: 0; }
+.navigation-sidebar > separator { margin: 0; }
+.navigation-sidebar > row { min-height: 20px; padding: 6px 12px; margin: 0; }
+row:hover.activatable, .navigation-sidebar > row:hover, listview > row.activatable:hover { background: @hover; }
+row:selected, listview > row:selected, columnview row:selected, .navigation-sidebar > row:selected { background: @picked; color: @ink; box-shadow: inset 3px 0 @blue; }
+row:selected label { color: @ink; }
+row:focus-visible { outline: 2px solid @blue; outline-offset: -2px; }
+gridview > child:selected, flowboxchild:selected { background: @picked; color: @ink; box-shadow: inset 0 0 0 2px @blue; }
+columnview > header > button { background: @case; font-weight: 600; box-shadow: inset 0 -1px @subtle; }
+.card, list.boxed-list, list.content, list.boxed-list-separate > row { background: @case; border: none; box-shadow: none; }
+list.boxed-list > row, list.content > row { border-bottom: 1px solid @subtle; box-shadow: none; }
+list.boxed-list > row:last-child { border-bottom: none; }
+list.boxed-list > row.entry > box.header { padding: 0 12px; }
+list.boxed-list > row > box.header { min-height: 40px; padding: 0 12px; margin: 0; }
+list.boxed-list > row > box.header > .title { margin: 4px 0; }
+
+/* Menus and tooltips. */
+popover > contents { padding: 0; background: @page; color: @ink; border: none; box-shadow: 0 0 0 1px @subtle, 0 0 10px rgba(0, 0, 0, .3); }
+popover.menu, popover.menu > contents { padding: 0; }
+popover.menu box.inline-buttons { padding: 0 12px; }
+popover.menu > contents > scrolledwindow > viewport > stack > box, popover.menu > contents > stack > box, popover.menu contents stack > box { padding: 4px 0; }
+popover.menu modelbutton { margin: 0; }
+popover > arrow { background: @page; border: none; }
+popover modelbutton, popover.menu listview > row, dropdown popover listview > row { min-height: 20px; min-width: 40px; padding: 6px 12px; }
+popover modelbutton:hover, popover modelbutton:selected { background: @hover; color: @ink; }
+popover.menu separator { margin: 4px 0; background: @subtle; }
+dropdown popover listview, popover listview { padding: 0; margin: 0; }
+tooltip, tooltip.background, tooltip > contents { background: @fill; color: @ink; border: none; }
+tooltip > box { padding: 4px; }
+toast { background: #393939; color: #f4f4f4; } toast button { background: transparent; color: #78a9ff; }
+scrollbar { background: transparent; border: none; } scrollbar > range > trough > slider { background: alpha(@ink, 0.4); border: 2px solid transparent; background-clip: padding-box; min-width: 6px; min-height: 6px; }
+scrollbar > range > trough > slider:hover { background-color: alpha(@ink, 0.7); }
+separator { background: @subtle; }
