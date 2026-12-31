@@ -56,7 +56,7 @@ elif [ "$WHAT" = readme ]; then
   plasma-apply-wallpaperimage "$T/data/wallpapers/$WP" >/dev/null 2>&1; pkill -s 0 -x plasma-welcome
   timeout 30 dolphin --new-window /usr/share /usr/lib >/dev/null 2>&1 & sleep 3
   timeout 30 systemsettings kcm_keyboard >/dev/null 2>&1 &
-  shot 7 readme
+  shot 13 readme
 elif [ "$WHAT" = union ]; then
   # KDE apps drawn by Union with the Carbon style: old widgets, QML pages, and real apps.
   (timeout 9 oxygen-demo6 ${DEMO:-} 2>&1; echo "demo exit $?") >"$O/union.log" & shot 5 union-demo; wait %1

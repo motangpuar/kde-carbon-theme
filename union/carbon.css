@@ -33,6 +33,13 @@ toolbutton, button.flat, combobox.flat, roundbutton.flat {
     toolbar.header &:pressed, applicationheader &:pressed { border: none; background-color: var(--press); }
 }
 
+/* Menu bars and toolbars take the header colour, as their buttons do. Union 6.8 calls every widget toolbar inactive, so both states match. */
+menubar, toolbar, toolbar.header, toolbar[colorset="header"] {
+    background-color: var(--header-background-color);
+    .inactive & { background-color: var(--header-background-color); }
+}
+toolbar.footer { background-color: var(--window-background-color); .inactive & { background-color: var(--window-background-color); } }
+
 /* Fields: grey box, line below, blue frame when active. */
 textfield, textarea, spinbox, searchfield {
     border: none; border-bottom: 1px solid var(--strong); border-radius: 0px;
