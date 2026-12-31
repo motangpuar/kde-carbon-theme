@@ -1,5 +1,5 @@
 #!/usr/bin/bash
-# Render the theme in a private off-screen session: preview.sh <white|paper|gray100> <outdir> [desktop|lock|controls|login|menus|splash|logout|union]
+# Render the theme in a private off-screen session: preview.sh <white|paper|gray100> <outdir> [desktop|lock|controls|login|menus|splash|logout|union|readme]
 # Own runtime dir, config and D-Bus, so the running desktop is not touched.
 set -u
 V=$1; O=$(realpath -m "$2"); WHAT=${3:-desktop}; ROOT=$(dirname "$(realpath "$0")"); mkdir -p "$O"
@@ -16,7 +16,7 @@ WP=InfidelCarbon
 case $V in white) S=InfidelCarbonWhite D=infidel-carbon-white N=infidel-carbon-light M=images I=InfidelCarbon;; paper) S=InfidelCarbonPaper D=infidel-carbon-paper N=infidel-carbon-paper M=images WP=InfidelCarbonPaper I=InfidelCarbon;; *) S=InfidelCarbonGray100 D=infidel-carbon-dark N=infidel-carbon M=images_dark I=InfidelCarbonDark;; esac
 cat "$T/data/color-schemes/$S.colors" > "$T/config/kdeglobals"
 k() { kwriteconfig6 --file "$@"; }
-k kdeglobals --group Icons --key Theme $I; k kdeglobals --group KDE --key widgetStyle Breeze
+k kdeglobals --group Icons --key Theme ${ICON:-$I}; k kdeglobals --group KDE --key widgetStyle Breeze
 for f in font menuFont toolBarFont; do k kdeglobals --group General --key $f "IBM Plex Sans,10.5,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"; done
 k kdeglobals --group WM --key activeFont "IBM Plex Sans,10.5,-1,5,600,0,0,0,0,0,0,0,0,0,0,1"
 k plasmarc --group Theme --key name $N
@@ -28,7 +28,7 @@ k kscreenlockerrc --group Greeter --key WallpaperPlugin org.kde.image
 k kscreenlockerrc --group Greeter --group Wallpaper --group org.kde.image --group General --key Image "file://$T/data/wallpapers/$WP/contents/$M/3840x2160.png"
 cat > "$T/inner.sh" <<'I'
 shot() { sleep "$1"; [ -S "$XDG_RUNTIME_DIR/$WAYLAND_DISPLAY" ] && kill -0 $PPID 2>/dev/null || exit; timeout 20 spectacle -b -n -f -o "$O/$V-$2.png" 2>/dev/null; }
-if [ "$WHAT" = union ] || [ -n "${UNION:-}" ]; then
+if [ "$WHAT" = union ] || [ "$WHAT" = readme ] || [ -n "${UNION:-}" ]; then
   # Apps drawn by Union with the Carbon style. UNION=1 does the same for "menus".
   mkdir -p "$XDG_DATA_HOME/union/styles"; python3 "$ROOT/union.py" "$XDG_DATA_HOME/union/styles"
   export QT_STYLE_OVERRIDE=Union QT_QUICK_CONTROLS_STYLE=org.kde.union UNION_STYLE_NAME=infidel-carbon
@@ -47,6 +47,16 @@ elif [ "$WHAT" = menus ]; then
   timeout 30 konsole --separate >/dev/null 2>&1 & A=$!
   sleep 3; D=$(svc konsole); act $D /konsole/MainWindow_1 new-tab; act $D /konsole/MainWindow_1 new-tab; act $D /konsole/MainWindow_1 hamburger_menu; shot 2 menu-konsole; kill $A
   timeout 20 systemsettings kcm_keyboard >/dev/null 2>&1 & shot 5 settings
+elif [ "$WHAT" = readme ]; then
+  # The pictures in README.md: the desktop with two KDE apps side by side.
+  R="$T/config/kwinrulesrc"; r() { printf '[%s]\nDescription=%s\nposition=%s\npositionrule=3\nsize=%s\nsizerule=3\nwmclass=%s\nwmclassmatch=2\n\n' "$1" "$2" "$3" "$4" "$2" >> "$R"; }
+  r 1 dolphin 60,70 860,820; r 2 systemsettings 960,70 900,820; printf '[General]\ncount=2\nrules=1,2\n' >> "$R"
+  gdbus call --session -d org.kde.KWin -o /KWin -m org.kde.KWin.reconfigure >/dev/null 2>&1
+  timeout 50 plasmashell --no-respawn >"$O/shell.log" 2>&1 & sleep 9
+  plasma-apply-wallpaperimage "$T/data/wallpapers/$WP" >/dev/null 2>&1; pkill -s 0 -x plasma-welcome
+  timeout 30 dolphin --new-window /usr/share /usr/lib >/dev/null 2>&1 & sleep 3
+  timeout 30 systemsettings kcm_keyboard >/dev/null 2>&1 &
+  shot 7 readme
 elif [ "$WHAT" = union ]; then
   # KDE apps drawn by Union with the Carbon style: old widgets, QML pages, and real apps.
   (timeout 9 oxygen-demo6 ${DEMO:-} 2>&1; echo "demo exit $?") >"$O/union.log" & shot 5 union-demo; wait %1
